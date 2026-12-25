@@ -1,0 +1,236 @@
+{
+ "sagrada-familia": {
+  "es": "Sagrada Familia",
+  "fr": "Sagrada Família",
+  "it": "Sagrada Família",
+  "de": "Sagrada Família",
+  "zh": "圣家堂 (Sagrada Família)"
+ },
+ "recinte-modernista-de-sant-pau": {
+  "en": "Sant Pau Art Nouveau Site",
+  "es": "Recinto Modernista de Sant Pau",
+  "fr": "Site moderniste de Sant Pau",
+  "de": "Modernisme-Anlage Sant Pau",
+  "it": "Complesso modernista di Sant Pau",
+  "zh": "圣十字圣保罗医院 (Sant Pau)"
+ },
+ "casa-mila": {
+  "zh": "米拉之家 (La Pedrera)"
+ },
+ "casa-batllo": {
+  "zh": "巴特罗之家 (Casa Batlló)"
+ },
+ "casa-vicens": {
+  "zh": "文森之家 (Casa Vicens)"
+ },
+ "park-guell": {
+  "es": "Park Güell",
+  "fr": "Parc Güell",
+  "de": "Park Güell",
+  "it": "Parco Güell",
+  "zh": "桂尔公园 (Park Güell)"
+ },
+ "palau-guell": {
+  "es": "Palacio Güell",
+  "fr": "Palais Güell",
+  "de": "Palau Güell",
+  "it": "Palazzo Güell",
+  "zh": "桂尔宫 (Palau Güell)"
+ },
+ "palau-de-la-musica-catalana": {
+  "es": "Palau de la Música Catalana",
+  "fr": "Palais de la musique catalane",
+  "de": "Palau de la Música Catalana",
+  "it": "Palazzo della Musica Catalana",
+  "zh": "加泰罗尼亚音乐宫 (Palau de la Música)"
+ },
+ "barcelona-cathedral": {
+  "es": "Catedral de Barcelona",
+  "ca": "Catedral de Barcelona",
+  "fr": "Cathédrale de Barcelone",
+  "de": "Kathedrale von Barcelona",
+  "it": "Cattedrale di Barcellona",
+  "zh": "巴塞罗那主教座堂"
+ },
+ "santa-maria-del-mar": {
+  "es": "Basílica de Santa María del Mar",
+  "ca": "Basílica de Santa Maria del Mar",
+  "fr": "Basilique Santa Maria del Mar",
+  "de": "Basilika Santa Maria del Mar",
+  "it": "Basilica di Santa Maria del Mar",
+  "zh": "海洋圣母圣殿 (Santa Maria del Mar)"
+ },
+ "museu-picasso": {
+  "en": "Picasso Museum",
+  "es": "Museo Picasso",
+  "fr": "Musée Picasso",
+  "de": "Picasso-Museum",
+  "it": "Museo Picasso",
+  "zh": "毕加索博物馆"
+ },
+ "mercat-boqueria": {
+  "en": "La Boqueria Market",
+  "es": "Mercado de la Boquería",
+  "fr": "Marché de la Boqueria",
+  "de": "Boqueria-Markt",
+  "it": "Mercato della Boqueria",
+  "zh": "博盖利亚市场 (La Boqueria)"
+ },
+ "mercat-de-la-llibertat": {
+  "en": "Llibertat Market",
+  "es": "Mercado de la Llibertat",
+  "fr": "Marché Llibertat",
+  "de": "Llibertat-Markt",
+  "it": "Mercato Llibertat",
+  "zh": "Llibertat 市场"
+ },
+ "mercat-de-santa-caterina": {
+  "en": "Santa Caterina Market",
+  "es": "Mercado de Santa Caterina",
+  "fr": "Marché Santa Caterina",
+  "de": "Santa Caterina-Markt",
+  "it": "Mercato Santa Caterina",
+  "zh": "Santa Caterina 市场"
+ },
+ "mercat-de-sant-antoni": {
+  "en": "Sant Antoni Market",
+  "es": "Mercado de Sant Antoni",
+  "fr": "Marché Sant Antoni",
+  "de": "Sant Antoni-Markt",
+  "it": "Mercato Sant Antoni",
+  "zh": "Sant Antoni 市场"
+ },
+ "mercat-barceloneta": {
+  "en": "Barceloneta Market",
+  "es": "Mercado de la Barceloneta",
+  "fr": "Marché Barceloneta",
+  "de": "Barceloneta-Markt",
+  "it": "Mercato Barceloneta",
+  "zh": "Barceloneta 市场"
+ },
+ "mercat-concepcio": {
+  "en": "Concepció Market",
+  "es": "Mercado de la Concepció",
+  "fr": "Marché Concepció",
+  "de": "Concepció-Markt",
+  "it": "Mercato Concepció",
+  "zh": "Concepció 市场"
+ },
+ "mercat-abaceria": {
+  "en": "Abaceria Market",
+  "es": "Mercado de la Abacería",
+  "fr": "Marché Abaceria",
+  "de": "Abaceria-Markt",
+  "it": "Mercato Abaceria",
+  "zh": "Abaceria 市场"
+ },
+ "mercat-ninot": {
+  "en": "Ninot Market",
+  "es": "Mercado del Ninot",
+  "fr": "Marché Ninot",
+  "de": "Ninot-Markt",
+  "it": "Mercato Ninot",
+  "zh": "Ninot 市场"
+ },
+ "placa-del-sol": {
+  "es": "Plaza del Sol",
+  "fr": "Place del Sol",
+  "de": "Plaça del Sol",
+  "it": "Piazza del Sol"
+ },
+ "placa-del-rei": {
+  "es": "Plaza del Rey",
+  "fr": "Place du Roi",
+  "de": "Plaça del Rei",
+  "it": "Piazza del Re"
+ },
+ "placa-reial": {
+  "es": "Plaza Real",
+  "fr": "Place Royale",
+  "de": "Plaça Reial",
+  "it": "Piazza Reale"
+ },
+ "placa-sant-felip-neri": {
+  "es": "Plaza de San Felipe Neri",
+  "fr": "Place Saint-Philippe-Néri",
+  "de": "Plaça de Sant Felip Neri",
+  "it": "Piazza San Filippo Neri"
+ },
+ "placa-sant-jaume": {
+  "es": "Plaza de San Jaime",
+  "fr": "Place Sant Jaume",
+  "de": "Plaça de Sant Jaume",
+  "it": "Piazza Sant Jaume"
+ },
+ "temple-august": {
+  "en": "Temple of Augustus",
+  "es": "Templo de Augusto",
+  "fr": "Temple d’Auguste",
+  "de": "Augustustempel",
+  "it": "Tempio di Augusto",
+  "zh": "奥古斯都神庙"
+ },
+ "arc-de-triomf": {
+  "es": "Arco de Triunfo de Barcelona",
+  "fr": "Arc de triomphe de Barcelone",
+  "de": "Triumphbogen von Barcelona",
+  "it": "Arco di Trionfo di Barcellona",
+  "zh": "巴塞罗那凯旋门"
+ },
+ "parc-de-la-ciutadella": {
+  "en": "Ciutadella Park",
+  "es": "Parque de la Ciudadela",
+  "fr": "Parc de la Ciutadella",
+  "de": "Ciutadella-Park",
+  "it": "Parco della Ciutadella",
+  "zh": "城堡公园 (Ciutadella)"
+ },
+ "barceloneta-beach": {
+  "es": "Playa de la Barceloneta",
+  "ca": "Platja de la Barceloneta",
+  "fr": "Plage de la Barceloneta",
+  "de": "Strand Barceloneta",
+  "it": "Spiaggia della Barceloneta",
+  "zh": "巴塞罗内塔海滩"
+ },
+ "platja-sant-sebastia": {
+  "en": "Sant Sebastià Beach",
+  "es": "Playa de San Sebastián",
+  "fr": "Plage de Sant Sebastià",
+  "de": "Strand Sant Sebastià",
+  "it": "Spiaggia di Sant Sebastià",
+  "zh": "圣塞巴斯蒂安海滩"
+ },
+ "antic-hospital": {
+  "en": "Old Hospital of the Holy Cross",
+  "es": "Antiguo Hospital de la Santa Cruz",
+  "fr": "Ancien hôpital de la Sainte-Croix",
+  "de": "Altes Hospital de la Santa Creu",
+  "it": "Antico Ospedale della Santa Croce",
+  "zh": "圣十字旧医院"
+ },
+ "drassanes": {
+  "en": "Royal Shipyards (Drassanes)",
+  "es": "Atarazanas Reales",
+  "fr": "Chantiers navals royaux (Drassanes)",
+  "de": "Königliche Werften (Drassanes)",
+  "it": "Arsenali Reali (Drassanes)",
+  "zh": "皇家造船厂 (Drassanes)"
+ },
+ "via-sepulcral-romana": {
+  "en": "Roman Burial Road",
+  "es": "Vía Sepulcral Romana",
+  "fr": "Voie sépulcrale romaine",
+  "de": "Römische Gräberstraße",
+  "it": "Via sepolcrale romana",
+  "zh": "古罗马墓道"
+ },
+ "cap-barcelona": {
+  "es": "Cabeza de Barcelona",
+  "ca": "Cap de Barcelona",
+  "fr": "La Tête de Barcelone",
+  "de": "Kopf von Barcelona",
+  "it": "Testa di Barcellona",
+  "zh": "巴塞罗那头像"
+ }
+}
