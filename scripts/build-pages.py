@@ -223,6 +223,12 @@ def main():
         f = os.path.join(ROOT, "content", "i18n", f"{l}.json")
         i18n[l] = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {"stops": {}}
 
+    names_file = os.path.join(ROOT, "content", "stop-names.json")
+    names = json.load(open(names_file, encoding="utf-8")) if os.path.exists(names_file) else {}
+
+    def name_of(s, l):
+        return names.get(s["id"], {}).get(l) or s["name"]
+
     def text_for(s, l):
         local = i18n[l]["stops"].get(s["id"], {})
         base = (local.get("stories") or {}).get("base") or {}
@@ -269,7 +275,7 @@ def main():
             long_text, normal, tip = text_for(s, l)
             path = alts[l]
             area = area_name(s["area"], l)
-            title = f"{s['name']}: {W['titleTail'][l]} · WalkBCN"
+            title = f"{name_of(s, l)}: {W['titleTail'][l]} · WalkBCN"
             desc = describe(normal)
             pick = lambda o: (o or {}).get(l) or (o or {}).get("en") or ""
             badges = ([t(l, f"outside_{c['outside']}")] if c.get("outside") else []) + [t(l, f"sens_{k}") for k in c.get("sensitive", [])]
@@ -281,7 +287,7 @@ def main():
                 caption = f'<figcaption><a href="{esc(commons_page(s["img"]))}" rel="noopener">{esc(credit)}</a>{lic}</figcaption>'
             app_link = f"{BASE}#stop={s['id']}&lang={l}"
             near_html = "".join(
-                f'<li><a href="{BASE}{l}/{x["id"]}/">{esc(x["name"])}</a> <small>· {esc(area_name(x["area"], l))} · {max(1, round(metres(s, x) / 75))} {W["walk"][l]}</small></li>'
+                f'<li><a href="{BASE}{l}/{x["id"]}/">{esc(name_of(x, l))}</a> <small>· {esc(area_name(x["area"], l))} · {max(1, round(metres(s, x) / 75))} {W["walk"][l]}</small></li>'
                 for x in near if l in available[x["id"]])
             practical = ""
             if badges or rows or c.get("official"):
@@ -291,8 +297,8 @@ def main():
                 practical += "</section>"
             body = header(l, ui) + f"""
 <main>
-  <div><div class="area">{esc(W['areaWord'][l])}: {esc(area)}</div><h1>{esc(s['name'])}</h1></div>
-  <figure><img src="{esc(photo(s['img'], 960))}" srcset="{esc(photo(s['img'], 500))} 500w, {esc(photo(s['img'], 960))} 960w" sizes="(max-width: 760px) 100vw, 728px" alt="{esc(s['name'])}" width="960" height="640">
+  <div><div class="area">{esc(W['areaWord'][l])}: {esc(area)}</div><h1>{esc(name_of(s, l))}</h1></div>
+  <figure><img src="{esc(photo(s['img'], 960))}" srcset="{esc(photo(s['img'], 500))} 500w, {esc(photo(s['img'], 960))} 960w" sizes="(max-width: 760px) 100vw, 728px" alt="{esc(name_of(s, l))}" width="960" height="640">
     {caption}
   </figure>
   <a class="cta" href="{esc(app_link)}">▶ {esc(W['listen'][l])}<span>{esc(W['listenSub'][l])}</span></a>
@@ -303,7 +309,7 @@ def main():
   {f'<section class="cols"><h2>{esc(W["near"][l])}</h2><ul class="near">{near_html}</ul></section>' if near_html else ''}
 </main>
 """ + footer(l, ui, alts)
-            ld = {"@context": "https://schema.org", "@type": "TouristAttraction", "name": s["name"], "description": desc,
+            ld = {"@context": "https://schema.org", "@type": "TouristAttraction", "name": name_of(s, l), "alternateName": s["name"], "description": desc,
                   "url": f"{BASE}{path}", "inLanguage": l, "image": photo(s["img"], 960),
                   "geo": {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lng"]},
                   "containedInPlace": {"@type": "Place", "name": f"{s['area']}, Barcelona"},
@@ -327,7 +333,7 @@ def main():
                 if l not in available[s["id"]]:
                     continue
                 summary = describe(text_for(s, l)[1], 140)
-                items += f'<li><a href="{BASE}{l}/{s["id"]}/"><b>{esc(s["name"])}</b></a> <small>· {esc(area_name(s["area"], l))}</small><br>{esc(summary)}</li>'
+                items += f'<li><a href="{BASE}{l}/{s["id"]}/"><b>{esc(name_of(s, l))}</b></a> <small>· {esc(area_name(s["area"], l))}</small><br>{esc(summary)}</li>'
             pick = "" if th.get("mode") == "stops" and th.get("n") == len(pool) else f'<p class="area">{esc(W["routePick"][l])}</p>'
             others = [x for x in themes if x != tid]
             app_link = f"{BASE}#theme={tid}&lang={l}"
@@ -345,7 +351,7 @@ def main():
             ld = {"@context": "https://schema.org", "@type": "TouristTrip", "name": name, "description": desc, "url": f"{BASE}{route_path(l, tid)}",
                   "inLanguage": l, "image": photo(th["img"], 960), "isAccessibleForFree": True,
                   "itinerary": {"@type": "ItemList", "itemListElement": [
-                      {"@type": "ListItem", "position": i + 1, "item": {"@type": "TouristAttraction", "name": s["name"], "url": f"{BASE}{l}/{s['id']}/"}}
+                      {"@type": "ListItem", "position": i + 1, "item": {"@type": "TouristAttraction", "name": name_of(s, l), "url": f"{BASE}{l}/{s['id']}/"}}
                       for i, s in enumerate(pool)]},
                   "isPartOf": {"@type": "WebSite", "name": "WalkBCN", "url": BASE}}
             out = os.path.join(ROOT, route_path(l, tid), "index.html")
@@ -362,7 +368,7 @@ def main():
             groups.setdefault(area_name(s["area"], l), []).append(s)
         sections = "".join(
             f'<section class="cols"><h2>{esc(a)}</h2><ul class="list">' + "".join(
-                f'<li><a href="{BASE}{l}/{s["id"]}/">{esc(s["name"])}</a></li>' for s in sorted(g, key=lambda x: x["name"])) + "</ul></section>"
+                f'<li><a href="{BASE}{l}/{s["id"]}/">{esc(name_of(s, l))}</a></li>' for s in sorted(g, key=lambda x: name_of(x, l))) + "</ul></section>"
             for a, g in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])))
         intro = W["listIntro"][l].replace("{n}", str(len(mine)))
         body = header(l, ui) + f"""
@@ -440,7 +446,7 @@ def main():
 <link rel="sitemap" type="application/xml" href="{BASE}sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WalkBCN">
-<meta property="og:title" content="WalkBCN · Free audio walks in Barcelona">
+<meta property="og:title" content="Free Self-Guided Audio Walking Tour Barcelona | WalkBCN">
 <meta property="og:description" content="A short walking route built from your interests, with an audio story at every stop. Free, no account.">
 <meta property="og:url" content="{BASE}">
 <meta property="og:image" content="{esc(photo(hero['img'], 1200))}">
